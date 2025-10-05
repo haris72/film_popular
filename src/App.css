@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;500&display=swap');
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Rubik', 'Arial', sans-serif;
+    background-color: #ededed;
+}
+
+.home {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    padding: 40px 0;
+}
+
+
+.App {
+    text-align: center;
+}
+
+.App-logo {
+    height: 40vmin;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .App-logo {
+        animation: App-logo-spin infinite 20s linear;
+    }
+}
+
+.App-header {
+    background-color: #282c34;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(10px + 2vmin);
+    color: white;
+}
+
+.App-link {
+    color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.content {
+    margin: 32px;
+}
+
+button + button {
+    margin-left: 8px;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #FAD57F;
+}
+
+a,
+a:visited,
+a:active {
+    color: #0d3b66;
+}
+
+a:hover {
+    color: #ea7e1f;
+}
+
+button {
+    border-radius: 4px;
+    border: none;
+    /*color: white;*/
+    padding: 8px 16px;
+    background-color: #f5ab00;
+    color: white;
+    font-weight: bold;
+}
+
+nav {
+
+    color: white;
+    display: flex;
+margin-left: 800px;
+    margin-top: 20px;
+    padding: 0 32px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav a,
+nav a:visited,
+nav a:active {
+    color: white;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 150px;
+}
+
+.logo-container img {
+    width: 40px;
+    margin-right: 8px;
+}
+
+section  {
+    margin: 0 0 50px 0;
+}
+
+.error {
+    color: orangered;
+}
+
+/*Zet mij op een element en ik blijf voor altijd draaien!*/
+.loading-icon {
+    width: 16px;
+    height: 16px;
+    animation: rotating 1.5s linear infinite;
+}
+
+@keyframes rotating {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/*Algemene formulier-styling*/
+form {
+    display: flex;
+    flex-direction: column;
+    background-color: #faeab3;
+    padding: 32px;
+    max-width: 300px;
+    border-radius: 4px;
+}
+
+form label {
+    margin: 4px 0;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 4px 8px;
+    margin: 6px 0;
+}
+
+h2 {
+    margin: 32px 0 24px 0;
+}
+
+.content {
+    margin: 32px;
+}
+
+.form-button {
+    width: 100%;
+}
