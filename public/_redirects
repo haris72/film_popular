@@ -1,0 +1,4 @@
+# Force HTTPS and root domain
+https://www.harism.nl/* https://harism.nl/:splat 301!
+http://harism.nl/* https://harism.nl/:splat 301!
+http://www.harism.nl/* https://harism.nl/:splat 301!
