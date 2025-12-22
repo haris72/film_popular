@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-
 import axios from 'axios';
 
 function SignUp() {
-  // state voor het formulier
+  // Form state
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  // state voor functionaliteit
+  // UI state
   const [error, toggleError] = useState(false);
   const [loading, toggleLoading] = useState(false);
   const navigate = useNavigate();
@@ -26,10 +25,10 @@ function SignUp() {
         username: username,
       });
 
-      // Let op: omdat we geen axios Canceltoken gebruiken zul je hier een memory-leak melding krijgen.
-      // Om te zien hoe je een canceltoken implementeerd kun je de bonus-branch bekijken!
+      // Note: because we are not using an axios CancelToken, you may see a memory-leak warning.
+      // See the bonus branch for an example implementation.
 
-      // als alles goed gegaan is, linken we dyoor naar de login-pagina
+      // If everything went well, navigate to the sign-in page
       navigate('/signin');
     } catch(e) {
       console.error(e);
@@ -41,14 +40,15 @@ function SignUp() {
 
   return (
       <>
-        <h1>Registreren</h1>
+        <h1>Sign up</h1>
         <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aspernatur atque consectetur, dolore eaque eligendi
           harum, numquam, placeat quisquam repellat rerum suscipit ullam vitae. A ab ad assumenda, consequuntur deserunt
           doloremque ea eveniet facere fuga illum in numquam quia reiciendis rem sequi tenetur veniam?
         </p>
+
         <form onSubmit={handleSubmit}>
           <label htmlFor="email-field">
-            Emailadres:
+            Email address:
             <input
                 type="email"
                 id="email-field"
@@ -59,7 +59,7 @@ function SignUp() {
           </label>
 
           <label htmlFor="username-field">
-            Gebruikersnaam:
+            Username:
             <input
                 type="text"
                 id="username-field"
@@ -69,7 +69,7 @@ function SignUp() {
           </label>
 
           <label htmlFor="password-field">
-            Wachtwoord:
+            Password:
             <input
                 type="password"
                 id="password-field"
@@ -78,19 +78,20 @@ function SignUp() {
                 onChange={(e) => setPassword(e.target.value)}
             />
           </label>
-          {error && <p className="error">Dit account bestaat al. Probeer een ander emailadres.</p>}
+
+          {error && <p className="error">This account already exists. Please try another email address.</p>}
+
           <button
               type="submit"
               className="form-button"
               disabled={loading}
           >
-            Registreren
+            Sign up
           </button>
-
         </form>
 
-        <p>Heb je al een account? Je kunt je <Link to="/signin">hier</Link> inloggen.</p>
-        <p>Terug naar de <Link to="/">Homepagina</Link></p>
+        <p>Already have an account? You can <Link to="/signin">sign in here</Link>.</p>
+        <p>Back to the <Link to="/">homepage</Link></p>
       </>
   );
 }

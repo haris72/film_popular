@@ -1,138 +1,126 @@
-import React, {useEffect, useState, useContext} from 'react';
-import {Link, useParams} from 'react-router-dom';
-import axios from 'axios';
-import { Context } from '../../context/Context';
-import '../home/Home.css'
-import createDateString from "../../helpers/createDateString.js";
+import { Link, useParams } from "react-router-dom";
+import { useMovieDetails } from "../../hooks/useMovieDetails";
+import createDateString from "../../helpers/createDateString";
 
-//import DetailsPage_API2 from "./DetailsPage_API2.jsx";
 function DetailsPage() {
-    //const [details, setDetails] = useState({});
-    //const [id, setId] = useState('');
-    const {id} = useParams();
+    const { id } = useParams();
+    const { movie, cast, director, directorKnownFor, critics, reviews, loading, criticsLoading } = useMovieDetails(id);
 
-    const [film, setFilm] = useState([]);
-    const [films_title, setFilms] = useState([]);
-    const [critics, setCritics] = useState([]);
-    const [criticsReviews, setCriticsReviews] = useState([]);
-
-    useEffect(() => {
-
-        async function fetchData() {
-
-
-            try {
-
-                const films = await axios.get('https://api.themoviedb.org/3/movie/' + id + '?api_key=0701d685bef48809de766bf21ee0e924&language=en-US'
-                );
-                setFilm(films.data)
-                setFilms(films.data.title.replace(/\s+/g, '-'))
-
-
-                // const timer = setTimeout(() => {
-                // }, 5000);
-
-                //setFilms(film)
-                //console.log(films_critics)
-            } catch (e) {
-                console.error(e);
-                //toggleError(true);
-            }
-            //toggleLoading(false);
-
-        }
-
-        if (id) {
-            fetchData();
-            //reset()
-        }
-    }, [id]);
-
-
-    useEffect(() => {
-
-        //setName(setMoviesCritics);
-
-        async function fetchData() {
-            //toggleError(false);
-            //toggleLoading(true);
-
-            try {
-
-                //const $id = query.replace("/title/", "").substring(0,query.length-8)
-
-
-                const films = await axios.get('https://metacriticapi.p.rapidapi.com/movies/' + films_title,
-                    {
-                        headers: {
-                            'x-rapidapi-key': 'c7401172c6msh77c0da62f826c97p1d1c1fjsn225728c984a7'
-                        }
-                    });
-
-
-                setCritics(films.data)
-                setCriticsReviews(films.data.recentReviews)
-                //setFilmsTitle([...Object.values(film.data.title), film.data.title])
-                //setFilmsTitle([...filmstitle, film.data.title])
-                //setFilmsYear([...Object.values(film.data.year), film.data.title])
-                //setFilmsYear([...filmsyear, film.data.year])
-
-                //console.log(films.data)
-            } catch (e) {
-                console.error(e);
-                //toggleError(true);
-            }
-            //toggleLoading(false);
-
-        }
-
-        fetchData(films_title)
-
-        // if (id) {
-        //     fetchData(setMoviesHandler);
-        //     //reset()
-        // }
-    }, [films_title]);
+    if (loading) return <p>Loading details...</p>;
+    if (!movie) return <p>Movie not found</p>;
 
     return (
-        <>
-            <main>
-                <section className="film-card">
-                    <h1>
-                        <li>{film.title}</li>
-                    </h1>
-                    <ul><p>Director: {critics.director}</p></ul>
-                    <ul><p>Genre: {critics.genre}</p></ul>
-                    <ul><p>{film.overview}</p></ul>
-                    <img
-                        alt="Afbeelding"
-                        src={'https://image.tmdb.org/t/p/w200' + film.backdrop_path}
-                    />
+        <main style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
+            <h1 style={{ textAlign: 'center', marginBottom: '20px' }}>{movie.title}</h1>
 
-                    <li>{film.tagline}</li>
+            <p style={{ textAlign: 'center', fontSize: '18px', marginBottom: '30px' }}>{movie.overview}</p>
 
-                    <br/>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '20px', alignItems: 'start' }}>
+                <div>
+                    <h2>Details</h2>
+                    <p><strong>Release date:</strong> {movie.release_date}</p>
+                    <p><strong>Runtime:</strong> {movie.runtime} minutes</p>
+                    <p><strong>Average score:</strong> {movie.vote_average}/10 ({movie.vote_count} votes)</p>
+                    <p><strong>Genres:</strong> {movie.genres.map(g => g.name).join(', ')}</p>
 
+                    <h2 style={{ marginTop: '20px' }}>Cast</h2>
+                    <ul style={{ listStyle: 'none', padding: 0 }}>
+                        {cast.slice(0, 5).map(actor => (
+                            <li key={actor.id} style={{ marginBottom: '10px', display: 'flex', alignItems: 'center' }}>
+                                {actor.profile_path && (
+                                    <img
+                                        src={`https://image.tmdb.org/t/p/w45${actor.profile_path}`}
+                                        alt={actor.name}
+                                        style={{ width: '45px', height: '45px', borderRadius: '50%', marginRight: '10px' }}
+                                    />
+                                )}
+                                <div>
+                                    <strong>{actor.name}</strong><br />
+                                    <small>as {actor.character}</small>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
 
-                    <div className="home">
+                <div style={{ textAlign: 'center' }}>
+                    {movie.backdrop_path && (
+                        <img
+                            src={`https://image.tmdb.org/t/p/w500${movie.backdrop_path}`}
+                            alt={movie.title}
+                            style={{ width: '100%', maxWidth: '500px', borderRadius: '10px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)' }}
+                        />
+                    )}
 
-                        {/*<DetailsPage_API2 setMoviesCritics={films_title}/>*/}
-                        {criticsReviews.map((home, index) =>
-                            <ul>
-                                <li key={index}>{home.name} ({createDateString(home.date)})</li>
-                                <li key={index}>grade: {home.grade}</li>
-                                <li key={index}>{home.body}</li>
-                            </ul>
-                        )
+                    {director && (
+                        <div style={{ marginTop: '18px', marginBottom: '10px', textAlign: 'center' }}>
+                            <strong>Director:</strong> {director.name}
+                            {directorKnownFor && directorKnownFor.length > 0 && (
+                                <div style={{ fontSize: '0.95em', marginTop: '6px' }}>
+                                    Known for: {directorKnownFor.map((f, i) => (
+                                        <span key={f.id}>
+                                            <a
+                                                href={`https://www.themoviedb.org/movie/${f.id}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                style={{ color: '#007bff', textDecoration: 'underline' }}
+                                            >
+                                                {f.title}
+                                            </a>
+                                            {i < directorKnownFor.length - 1 ? ', ' : ''}
+                                        </span>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
 
-                        }
-                    </div>
+                <div>
+                    <h2>Critics Scores</h2>
+                    {criticsLoading ? (
+                        <p>Loading critics...</p>
+                    ) : critics && critics.Ratings ? (
+                        critics.Ratings.map((rating, index) => {
+                            let url = null;
+                            if (rating.Source === "Internet Movie Database" && movie.imdb_id) {
+                                url = `https://www.imdb.com/title/${movie.imdb_id}/reviews`;
+                            } else if (rating.Source === "Rotten Tomatoes") {
+                                url = `https://www.rottentomatoes.com/search?search=${encodeURIComponent(movie.title)}`;
+                            } else if (rating.Source === "Metacritic") {
+                                url = `https://www.metacritic.com/search/all/${encodeURIComponent(movie.title)}/results`;
+                            }
 
-                    <p>Terug naar de <Link to="/">Homepagina</Link></p>
-                </section>
-            </main>
+                            let firstSentence = rating.Text ? rating.Text.split('. ')[0] + '.' : rating.Value;
 
-        </>
+                            return (
+                                <div key={index} style={{ marginBottom: '20px', padding: '10px', border: '1px solid #ddd', borderRadius: '5px' }}>
+                                    <strong>{rating.Source}:</strong> {firstSentence}{" "}
+                                    {url && (
+                                        <a
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            style={{ color: '#007bff', fontWeight: 400, fontSize: '0.95em', marginLeft: 4 }}
+                                        >
+                                            [Read more]
+                                        </a>
+                                    )}
+                                </div>
+                            );
+                        })
+                    ) : (
+                        <p>No critic data available</p>
+                    )}
+                </div>
+            </div>
+
+            <div style={{ textAlign: 'center', marginTop: '30px' }}>
+                <Link to="/" style={{ textDecoration: 'none', color: '#007bff', fontSize: '18px' }}>
+                    ← Back to Home
+                </Link>
+            </div>
+        </main>
     );
 }
 

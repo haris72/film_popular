@@ -1,57 +1,30 @@
-//import logo from './logo.svg';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AuthContextProvider from "./context/AuthContext";
+import NavBar from "./components/NavBar";
 
-import React, {useContext, useState} from 'react';
-//import SearchMovies from './components/searchMovies/SearchMovies';
-import './App.css';
-import {Navigate, Route, Routes, useNavigate} from "react-router-dom";
-import Home from './pages/home/Home.jsx';
-import DetailsPage from './pages/details/DetailsPage.jsx';
-import NavBar from './components/NavBar.jsx';
-import SignIn from './pages/signin/SignIn.jsx';
-import SignUp from './pages/signup/SignUp.jsx';
-
-import { AuthContext } from './context/AuthContext.jsx';
-import Profile from "./pages/profile/Profile.jsx";
+import Home from "./pages/home/Home";
+import DetailsPage from "./pages/details/DetailsPage";
+import SignIn from "./pages/signin/SignIn";
+import SignUp from "./pages/signup/SignUp";
+import Profile from "./pages/profile/Profile";
+import NotFound from "./pages/NotFound";
 
 function App() {
-    const { isAuth } = useContext(AuthContext);
-    //let i = 0;
-    const [error, toggleError] = useState(false);
-    const [films, setFilms] = useState([]);
-    const [loading, toggleLoading] = useState(false);
-    const navigate = useNavigate();
-    const clearState = () => {
-        setFilms([]);
-    };
-
     return (
-        <>
-            {/*<div className="tab-wrapper">*/}
-
-            <NavBar />
-            <div className="content">
+        <BrowserRouter>
+            <AuthContextProvider>
+                <NavBar />
                 <Routes>
-                    <Route path='/' element={<Home />}/>
-                    <Route path="/detailspage/:id" element={<DetailsPage />}/>
-                    <Route path="/profile" element={isAuth ? <Profile /> : <Navigate to="/"/>}/>
-                    <Route path="/signin" element={<SignIn />}/>
-                    <Route path="/signup" element={<SignUp />}/>
-
-
+                    <Route path="/" element={<Home />} />
+                    <Route path="/details/:id" element={<DetailsPage />} />
+                    <Route path="/signin" element={<SignIn />} />
+                    <Route path="/signup" element={<SignUp />} />
+                    <Route path="/profile" element={<Profile />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
-
-            {/*</div>*/}
-
-            </div>
-
-
-        </>
-
+            </AuthContextProvider>
+        </BrowserRouter>
     );
-
 }
 
 export default App;
-
-
-

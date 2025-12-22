@@ -18,12 +18,9 @@ function SignIn() {
         email: email,
         password: password,
       });
-      // log het resultaat in de console
+
       console.log(result.data);
-
-      // geef de JWT token aan de login-functie van de context mee
       login(result.data.accessToken);
-
     } catch(e) {
       console.error(e);
       toggleError(true);
@@ -32,13 +29,13 @@ function SignIn() {
 
   return (
       <>
-        <h1>Inloggen</h1>
+        <h1>Sign in</h1>
         <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab alias cum debitis dolor dolore fuga id molestias
           qui quo unde?</p>
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="email-field">
-            Emailadres:
+            Email address:
             <input
                 type="email"
                 id="email-field"
@@ -49,7 +46,7 @@ function SignIn() {
           </label>
 
           <label htmlFor="password-field">
-            Wachtwoord:
+            Password:
             <input
                 type="password"
                 id="password-field"
@@ -58,18 +55,16 @@ function SignIn() {
                 onChange={(e) => setPassword(e.target.value)}
             />
           </label>
-          {error && <p className="error">Combinatie van emailadres en wachtwoord is onjuist</p>}
 
-          <button
-              type="submit"
-              className="form-button"
-          >
-            Inloggen
+          {error && <p className="error">The email/password combination is incorrect</p>}
+
+          <button type="submit" className="form-button">
+            Sign in
           </button>
         </form>
 
-        <p>Heb je nog geen account? <Link to="/signup">Registreer</Link> je dan eerst.</p>
-        <p>Terug naar de <Link to="/">Homepagina</Link></p>
+        <p>Don&apos;t have an account yet? <Link to="/signup">Sign up</Link> first.</p>
+        <p>Back to the <Link to="/">homepage</Link></p>
       </>
   );
 }
