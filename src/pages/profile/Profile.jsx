@@ -8,9 +8,9 @@ function Profile() {
   const { user } = useContext(AuthContext);
 
   useEffect(() => {
-    // we halen de pagina-content op in de mounting-cycle
+    // Fetch page content on mount
     async function fetchProfileData() {
-      // haal de token uit de Local Storage om in het GET-request te bewijzen dat we geauthoriseerd zijn
+      // Get the token from Local Storage to prove we are authorized in the GET request
       const token = localStorage.getItem('token');
 
       try {
@@ -31,22 +31,23 @@ function Profile() {
 
   return (
       <>
-        <h1>Profielpagina</h1>
+        <h1>Profile page</h1>
+
         <section>
-          <h2>Gegevens</h2>
-          <p><strong>Gebruikersnaam:</strong> {user.username}</p>
+          <h2>Details</h2>
+          <p><strong>Username:</strong> {user.username}</p>
           <p><strong>Email:</strong> {user.email}</p>
         </section>
 
-        {/*Als er keys in ons object zitten hebben we data, en dan renderen we de content*/}
         {Object.keys(profileData).length > 0 &&
             <section>
-              <h2>Strikt geheime profiel-content</h2>
+              <h2>Top secret profile content</h2>
               <h3>{profileData.title}</h3>
               <p>{profileData.content}</p>
             </section>
         }
-        <p>Terug naar de <Link to="/">Homepagina</Link></p>
+
+        <p>Back to the <Link to="/">homepage</Link></p>
       </>
   );
 }

@@ -4,8 +4,8 @@ function NotFound() {
     return (
         <main style={{ textAlign: "center", marginTop: "4rem" }}>
             <h1>404</h1>
-            <p>Pagina niet gevonden</p>
-            <Link to="/">← Terug naar Home</Link>
+            <p>Page not found</p>
+            <Link to="/">← Back to Home</Link>
         </main>
     );
 }
