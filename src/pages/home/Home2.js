@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useContext} from 'react';
 //import './SearchBar.css';
-import axios from "axios";
+import { getPopularMovies } from "../../api/tmdb";
 import './Home.css'
 import {Link, NavLink, Route, Switch, BrowserRouter as Router, BrowserRouter} from 'react-router-dom';
 import { Context } from '../../context/Context';
@@ -29,10 +29,8 @@ function Home2() {
             //toggleLoading(true);
 
             try {
-                const films = await axios.get(
-                    'https://api.themoviedb.org/3/movie/popular?api_key=0701d685bef48809de766bf21ee0e924&language=en-US&page=1'
-                );
-                setFilm(films.data.results)
+                const films = await getPopularMovies();
+                setFilm(films)
 
                 //setFilmsTitle([...Object.values(film.data.title), film.data.title])
                 //setFilmsTitle([...filmstitle, film.data.title])

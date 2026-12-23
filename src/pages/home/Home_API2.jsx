@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 //import './SearchBar.css';
-import axios from "axios";
+import { getMovieDetails } from "../../api/tmdb";
 import './Home.css'
 import {Link, NavLink, Route, BrowserRouter as Router, BrowserRouter} from 'react-router-dom';
 import DetailsPage from "../details/DetailsPage.jsx";
@@ -35,15 +35,14 @@ function Home_API2({setMoviesHandler}) {
                     //const $id = query.replace("/title/", "").substring(0,query.length-8)
 
 
-                    const films = await axios.get('https://api.themoviedb.org/3/movie/' + id + '?api_key=0701d685bef48809de766bf21ee0e924&language=en-US'
-                    );
-                    setFilm(films.data)
+                    const films = await getMovieDetails(id);
+                    setFilm(films)
                     //setFilmsTitle([...Object.values(film.data.title), film.data.title])
                     //setFilmsTitle([...filmstitle, film.data.title])
                     //setFilmsYear([...Object.values(film.data.year), film.data.title])
                     //setFilmsYear([...filmsyear, film.data.year])
 
-                    console.log(films.data)
+                    console.log(films)
                 } catch (e) {
                     console.error(e);
                     //toggleError(true);
