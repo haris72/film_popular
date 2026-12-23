@@ -10,7 +10,6 @@ import DetailsPage from './pages/details/DetailsPage';
 
 
 //const [endpoint, setEndpoint] = useState('https://pokeapi.co/api/v2/pokemon/');
-//const apiKey = 'c7401172c6msh77c0da62f826c97p1d1c1fjsn225728c984a7'
 
 function App() {
 
